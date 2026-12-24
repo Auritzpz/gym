@@ -38,12 +38,11 @@ body{color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Te
 padding:calc(var(--st) + 10px) calc(var(--sr) + 16px) calc(var(--navb) + 92px) calc(var(--sl) + 16px)}
 /* luz ambiental: da al cristal algo que refractar */
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-background:radial-gradient(90% 45% at 100% 0,var(--glow1),transparent 70%),radial-gradient(80% 45% at 0 55%,var(--glow2),transparent 70%),radial-gradient(90% 40% at 90% 100%,var(--glow1),transparent 70%)}
+background:radial-gradient(90% 45% at 100% 0,var(--glow1),transparent 70%),radial-gradient(80% 45% at 0 55%,var(--glow2),transparent 70%),radial-gradient(90% 40% at 90% 100%,var(--glow1),transparent 70%);
+-webkit-mask-image:linear-gradient(transparent var(--st),#000 calc(var(--st) + 220px));mask-image:linear-gradient(transparent var(--st),#000 calc(var(--st) + 220px))}
 /* franja bajo la hora y la Dynamic Island */
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);z-index:5;background:var(--bg);opacity:.86;
--webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
-/* la app instalada dibuja la hora en blanco: en claro necesita un fondo oscuro */
-@media (display-mode:standalone){:root[data-theme=light] body::before{background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.34));opacity:1}}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(var(--st) + 14px);z-index:5;pointer-events:none;
+background:linear-gradient(var(--bg) var(--st),transparent)}
 main,#nav,.sheet>div{max-width:520px;margin:0 auto}
 svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 0 16px}
@@ -236,7 +235,7 @@ body.locked{overflow:hidden}
    Si el documento ocupa toda la pantalla, iOS amplía la vista. */
 html.standalone{min-height:100vh;min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}
 /* aire extra para que el difuminado superior de iOS no toque la cabecera */
-html.standalone body{padding-top:calc(var(--st) + 18px)}
+html.standalone body{padding-top:calc(var(--st) + 28px)}
 /* en el visor el aviso sale arriba, para no tapar la fecha */
 body.locked #toast{top:calc(var(--st) + 66px);bottom:auto}
 /* ---------- Asistente IA ---------- */
